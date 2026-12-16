@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Car &amp; Bike Pool — Shared Ride &amp; Seat Pooling</title>
+  <title>Car &amp; Bike Pool — Shared Ride, Auth &amp; Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header & Logged-In User Switcher -->
-    <header class="topbar">
-      <div class="brand">
+  <!-- ==================== AUTHENTICATION SCREEN (LOGIN & SIGN UP) ==================== -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
         <div class="brand-logo" aria-hidden="true">
-          <!-- Car Icon -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
             <circle cx="7" cy="17" r="2" />
@@ -23,7 +22,6 @@
             <circle cx="17" cy="17" r="2" />
           </svg>
           <span class="brand-amp">&amp;</span>
-          <!-- Bike Icon -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="5.5" cy="17.5" r="3.5" />
             <circle cx="18.5" cy="17.5" r="3.5" />
@@ -32,23 +30,296 @@
         </div>
         <div>
           <h1>Car &amp; Bike Pool</h1>
-          <p class="subtitle">Multi-Seat Car &amp; Pillion Bike Pooling • Live Trip Board</p>
+          <p class="subtitle">Verified Member Pooling • Multi-Seat Car &amp; Pillion Bike</p>
         </div>
       </div>
 
-      <div class="role-switcher" aria-label="Logged in user selector">
-        <div class="user-picker">
-          <label for="loggedInUserSelect">Logged in as:</label>
-          <select id="loggedInUserSelect"></select>
+      <!-- Primary Tabs: Sign In vs Sign Up -->
+      <div class="auth-main-tabs" role="tablist">
+        <button type="button" id="tabShowLogin" class="auth-tab active">Member Login</button>
+        <button type="button" id="tabShowSignup" class="auth-tab">New Member Sign Up</button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div id="loginPanel">
+        <!-- Login Method Selector: Mobile OTP / Email / Gmail -->
+        <div class="login-method-pills" role="tablist" aria-label="Login methods">
+          <button type="button" class="method-pill active" data-method="otp">📱 Mobile OTP</button>
+          <button type="button" class="method-pill" data-method="email">✉️ Email &amp; Password</button>
+          <button type="button" class="method-pill" data-method="gmail">🇬 Gmail Sign-In</button>
+        </div>
+
+        <!-- Method 1: Mobile OTP -->
+        <form id="otpLoginForm" class="auth-form">
+          <div class="form-group">
+            <label for="otpMobileInput">Registered Mobile Number (10 digits)</label>
+            <div class="input-with-btn">
+              <input type="tel" id="otpMobileInput" placeholder="Enter registered mobile number" required />
+              <button type="button" id="sendOtpBtn" class="btn btn-outline btn-sm">Send OTP</button>
+            </div>
+          </div>
+          <div id="otpCodeGroup" class="form-group hidden">
+            <label for="otpCodeInput">Enter 6-Digit OTP</label>
+            <input type="text" id="otpCodeInput" maxlength="6" placeholder="Enter 6-digit OTP" />
+            <small id="otpHintText" class="field-hint"></small>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Verify OTP &amp; Login</button>
+        </form>
+
+        <!-- Method 2: Email & Password -->
+        <form id="emailLoginForm" class="auth-form hidden">
+          <div class="form-group">
+            <label for="loginEmailInput">Registered Email Address</label>
+            <input type="email" id="loginEmailInput" placeholder="Enter your registered email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPasswordInput">Password</label>
+            <input type="password" id="loginPasswordInput" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Login with Email</button>
+        </form>
+
+        <!-- Method 3: Gmail Sign-In -->
+        <div id="gmailLoginPanel" class="auth-form hidden">
+          <div id="gmailAccountList" class="gmail-account-list"></div>
+          <div class="form-group">
+            <label for="customGmailInput">Enter Registered Gmail Address</label>
+            <div class="input-with-btn">
+              <input type="email" id="customGmailInput" placeholder="yourname@gmail.com" />
+              <button type="button" id="customGmailLoginBtn" class="btn btn-primary btn-sm">Sign In with Gmail</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminSetupBanner" class="demo-credentials-box"></div>
+      </div>
+
+      <!-- SIGN UP PANEL -->
+      <div id="signupPanel" class="hidden">
+        <form id="signupForm" class="auth-form">
+          <div class="form-group">
+            <label for="signupNameInput">Full Name</label>
+            <input type="text" id="signupNameInput" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="signupEmailInput">Email / Gmail Address</label>
+              <input type="email" id="signupEmailInput" placeholder="name@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signupMobileInput">Mobile Number</label>
+              <input type="tel" id="signupMobileInput" placeholder="10-digit mobile number" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupPasswordInput">Create Login Password</label>
+            <input type="password" id="signupPasswordInput" placeholder="Minimum 6 characters" minlength="4" required />
+          </div>
+
+          <!-- Dynamic Admin Claim Option (Visible only if no Admin exists yet) -->
+          <div id="claimAdminGroup" class="admin-claim-box hidden">
+            <label class="checkbox-label">
+              <input type="checkbox" id="claimAdminCheckbox" checked />
+              <span>Register this account as the <strong>Web Administrator</strong> (First-time setup)</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Register &amp; Generate Credentials</button>
+        </form>
+
+        <div id="issuedCredentialsBox" class="issued-creds-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN AUTHENTICATED WEB APPLICATION ==================== -->
+  <div id="mainAppShell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+            <circle cx="7" cy="17" r="2" />
+            <path d="M9 17h6" />
+            <circle cx="17" cy="17" r="2" />
+          </svg>
+          <span class="brand-amp">&amp;</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
+          </svg>
+        </div>
+        <div>
+          <h1>Car &amp; Bike Pool</h1>
+          <p class="subtitle">Multi-Seat Car &amp; Pillion Bike Pooling • Verified Contact Network</p>
+        </div>
+      </div>
+
+      <div class="role-switcher">
+        <div class="logged-user-chip">
+          <span id="loggedUserDisplayName" class="user-name-text">—</span>
+          <span id="loggedUserEmailText" class="user-email-text">—</span>
         </div>
         <span id="activeRoleBadge" class="role-pill">Member</span>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
       </div>
     </header>
 
     <!-- Live On-The-Road Status Bar -->
     <section id="onRoadBanner" class="on-road-banner" aria-live="polite"></section>
 
-    <!-- New Trip Creation Panel (Self-Assigned Main Rider + Bike/Car Option + 10% Admin Deduction) -->
+    <!-- ==================== WEB ADMINISTRATOR CONTROL PANEL ==================== -->
+    <section id="adminConsoleSection" class="card admin-console-card hidden" aria-labelledby="adminConsoleHeading">
+      <div class="card-header">
+        <div>
+          <span id="adminConsoleEyebrow" class="eyebrow admin-eyebrow">WEB ADMINISTRATOR ALL-RIGHTS CONSOLE</span>
+          <h2 id="adminConsoleHeading">Admin Trip, Pricing, Archive &amp; Member Manager</h2>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" id="adminNewTripModalBtn" class="btn btn-primary btn-sm">+ Admin Create Trip</button>
+          <button type="button" id="resetDemoDataBtn" class="btn btn-outline btn-sm">Reset Sample Trips</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-admin-tab="activeTripsAdmin">Active Trips Editor</button>
+        <button type="button" class="admin-tab" data-admin-tab="archivedTripsAdmin">Archived Trips Vault (<span id="archiveCountBadge">0</span>)</button>
+        <button type="button" class="admin-tab" data-admin-tab="membersAdmin">Registered Members (<span id="memberCountBadge">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Active Trips Admin Table -->
+      <div id="activeTripsAdmin" class="admin-tab-pane">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Trip ID</th>
+                <th>Main Rider</th>
+                <th>Vehicle</th>
+                <th>Route</th>
+                <th>Gross Fare</th>
+                <th>Admin %</th>
+                <th>Status</th>
+                <th>Admin Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminActiveTripsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Archived Trips Vault -->
+      <div id="archivedTripsAdmin" class="admin-tab-pane hidden">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Trip ID</th>
+                <th>Main Rider</th>
+                <th>Vehicle</th>
+                <th>Route</th>
+                <th>Fare / Admin Fee</th>
+                <th>Archived At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminArchivedTripsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Registered Members List -->
+      <div id="membersAdmin" class="admin-tab-pane hidden">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email / Gmail</th>
+                <th>Mobile</th>
+                <th>Role</th>
+                <th>Admin Controls</th>
+              </tr>
+            </thead>
+            <tbody id="adminMembersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inline Admin Edit / Create Trip Form -->
+      <div id="adminEditorDrawer" class="admin-editor-drawer hidden">
+        <div class="card-header">
+          <h3 id="adminEditorTitle">Modify Trip &amp; Pricing Data</h3>
+          <button type="button" id="closeAdminEditorBtn" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <form id="adminTripEditForm" class="create-trip-form">
+          <input type="hidden" id="editTripIdHidden" />
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="editMainRiderSelect">Main Rider / Driver</label>
+              <select id="editMainRiderSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="editVehicleTypeSelect">Vehicle Type</label>
+              <select id="editVehicleTypeSelect">
+                <option value="bike">Bike (1 Pillion Seat)</option>
+                <option value="car">Car (3 Passenger Seats)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editVehicleModelInput">Vehicle Model &amp; Plate</label>
+              <input type="text" id="editVehicleModelInput" required />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="editStartInput">Start Point</label>
+              <input type="text" id="editStartInput" required />
+            </div>
+            <div class="form-group">
+              <label for="editDestInput">Destination Point</label>
+              <input type="text" id="editDestInput" required />
+            </div>
+            <div class="form-group">
+              <label for="editDepartureInput">Departure Schedule</label>
+              <input type="text" id="editDepartureInput" required />
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="editWaypointsInput">Intermediate Stops (comma-separated)</label>
+              <input type="text" id="editWaypointsInput" />
+            </div>
+            <div class="form-group">
+              <label for="editGrossFareInput">Gross Seat Fare (₹)</label>
+              <input type="number" id="editGrossFareInput" min="0" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="editAdminPercentInput">Web Admin Fee (%)</label>
+              <input type="number" id="editAdminPercentInput" min="0" max="100" step="0.5" value="10" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="editStatusSelect">Trip Lifecycle Status</label>
+              <select id="editStatusSelect">
+                <option value="open">Open (Seats Available)</option>
+                <option value="full">Full / Seat Blocked</option>
+                <option value="in_progress">In Progress (On the Road)</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-actions" style="align-items:flex-end;display:flex;">
+              <button type="submit" class="btn btn-success">Save Admin Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== NEW TRIP CREATION PANEL (MAIN RIDER) ==================== -->
     <section class="card create-trip-card" aria-labelledby="createTripHeading">
       <div class="card-header">
         <div>
@@ -63,7 +334,7 @@
           <div class="form-group">
             <label for="tripMainRiderDisplay">Main Rider / Driver (Logged-in User)</label>
             <input type="text" id="tripMainRiderDisplay" readonly class="readonly-input" />
-            <small class="field-hint">Switch "Logged in as" in the top bar to post as another member.</small>
+            <small class="field-hint">Automatically assigned to your logged-in profile.</small>
           </div>
 
           <div class="form-group">
@@ -88,21 +359,21 @@
         <div class="form-grid-3">
           <div class="form-group">
             <label for="tripStartInput">Start Point</label>
-            <input type="text" id="tripStartInput" placeholder="e.g., Ameerpet Metro Station" value="Ameerpet Metro Station" required />
+            <input type="text" id="tripStartInput" value="Ameerpet Metro Station" required />
           </div>
           <div class="form-group">
             <label for="tripDestInput">Destination Point</label>
-            <input type="text" id="tripDestInput" placeholder="e.g., HITEC City" value="Financial District" required />
+            <input type="text" id="tripDestInput" value="Financial District" required />
           </div>
           <div class="form-group">
             <label for="tripDepartureInput">Departure Time</label>
-            <input type="text" id="tripDepartureInput" placeholder="e.g., Today, 06:30 PM" value="Today, 06:30 PM" required />
+            <input type="text" id="tripDepartureInput" value="Today, 06:30 PM" required />
           </div>
         </div>
 
         <div class="form-group">
           <label for="tripWaypointsInput">Intermediate Route Stops (comma-separated)</label>
-          <input type="text" id="tripWaypointsInput" placeholder="e.g., Madhura Nagar, Jubilee Hills, Madhapur" value="Punjagutta, Jubilee Hills, Gachibowli" />
+          <input type="text" id="tripWaypointsInput" value="Punjagutta, Jubilee Hills, Gachibowli" />
         </div>
 
         <!-- Ride Cost & 10% Web Administrator Deduction -->
@@ -134,7 +405,6 @@
             </div>
           </div>
 
-          <!-- Deduction Column Directly Below Amount -->
           <div class="deduction-column-panel" aria-live="polite">
             <div class="deduction-row">
               <span>Gross Seat Fare</span>
@@ -152,22 +422,20 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">
-            Publish Trip &amp; Notify Contacts
-          </button>
+          <button type="submit" class="btn btn-primary">Publish Trip &amp; Notify Contacts</button>
         </div>
       </form>
     </section>
 
-    <!-- All Member Trips & Live Status Board -->
+    <!-- ==================== ALL MEMBER TRIPS & LIVE STATUS BOARD ==================== -->
     <section class="card all-trips-card" aria-labelledby="allTripsHeading">
       <div class="card-header">
         <div>
           <span class="eyebrow">SHARED FLEET &amp; TRIP DIRECTORY</span>
-          <h2 id="allTripsHeading">All Member Trips &amp; Live Seat Status</h2>
+          <h2 id="allTripsHeading">All Active Member Trips &amp; Live Seat Status</h2>
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Filter trips by status">
-          <button type="button" class="filter-tab active" data-filter="all">All Trips</button>
+          <button type="button" class="filter-tab active" data-filter="all">All Active</button>
           <button type="button" class="filter-tab" data-filter="in_progress">In Progress</button>
           <button type="button" class="filter-tab" data-filter="open">Seats Available</button>
           <button type="button" class="filter-tab" data-filter="full">Full / Blocked</button>
@@ -176,15 +444,14 @@
       </div>
 
       <p class="helper-text">
-        All members can view every Car &amp; Bike trip, occupied seats, start/destination points, and live status. Click any trip card to inspect its route, propose a seat, or manage approvals.
+        All signed-in members can inspect active Car &amp; Bike trips, occupied seats, start/destination points, and live progress. Click any trip card to view its route, propose a seat, or manage approvals.
       </p>
 
       <div id="allTripsGrid" class="all-trips-grid"></div>
     </section>
 
-    <!-- Selected Trip Workspace -->
+    <!-- ==================== SELECTED TRIP WORKSPACE ==================== -->
     <main class="main-grid">
-      <!-- Left Column: Selected Trip Route & Seat Status -->
       <div class="left-col">
         <section class="card route-card" aria-labelledby="selectedTripHeading">
           <div class="card-header">
@@ -198,7 +465,6 @@
             <div id="selectedTripStatusBadge" class="status-badge status-open">SEATS AVAILABLE</div>
           </div>
 
-          <!-- Rider & Fare Summary -->
           <div class="trip-summary-strip">
             <div class="summary-item">
               <span class="summary-label">Main Rider / Driver</span>
@@ -218,26 +484,21 @@
             </div>
           </div>
 
-          <!-- Seat Slots Visualizer -->
           <div class="seat-slots-section">
             <h3>Seat Allocation</h3>
             <div id="seatSlotsGrid" class="seat-slots-grid"></div>
           </div>
 
-          <!-- Route Timeline -->
           <div class="route-timeline-section">
             <h3>Shared Route &amp; Member Joining Points</h3>
             <ol id="routeStopsList" class="route-timeline"></ol>
           </div>
 
-          <!-- Main Rider Lifecycle Controls -->
           <div id="riderLifecycleControls" class="lifecycle-controls"></div>
         </section>
       </div>
 
-      <!-- Right Column: Propose Seat / Rider Approvals / Live Intimations -->
       <div class="right-col">
-        <!-- Member Seat Proposal Card -->
         <section id="memberActionCard" class="card action-card" aria-labelledby="memberActionHeading">
           <div class="card-header">
             <div>
@@ -248,7 +509,6 @@
           <div id="memberActionBody"></div>
         </section>
 
-        <!-- Main Rider Approval & Cancellation Management -->
         <section id="riderApprovalCard" class="card approval-card" aria-labelledby="approvalHeading">
           <div class="card-header">
             <div>
@@ -260,7 +520,6 @@
           <div id="proposalsList" class="proposals-list"></div>
         </section>
 
-        <!-- Live Intimation & Cancellation Broadcast Feed -->
         <section class="card feed-card" aria-labelledby="feedHeading">
           <div class="card-header">
             <div>
