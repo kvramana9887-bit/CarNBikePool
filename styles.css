@@ -1,8 +1,8 @@
 :root {
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 38%, #0f766e 76%, #0e7490 100%);
-  --card-bg: rgba(15, 23, 42, 0.78);
-  --card-border: rgba(148, 163, 184, 0.22);
-  --surface-elevated: rgba(30, 41, 59, 0.82);
+  --card-bg: rgba(15, 23, 42, 0.8);
+  --card-border: rgba(148, 163, 184, 0.24);
+  --surface-elevated: rgba(30, 41, 59, 0.85);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -15,7 +15,7 @@
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-lg: 0 18px 40px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 18px 40px rgba(2, 6, 23, 0.5);
 }
 
 * {
@@ -34,15 +34,182 @@ body {
   padding: 16px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* ==================== AUTHENTICATION SCREEN ==================== */
+.auth-wrapper {
+  min-height: calc(100vh - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.auth-main-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+}
+
+.auth-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 9px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, #14b8a6, #0284c7);
+  color: #ffffff;
+}
+
+.login-method-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.method-pill {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.method-pill.active {
+  border-color: var(--accent-teal);
+  background: rgba(20, 184, 166, 0.18);
+  color: #5eead4;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-btn input {
+  flex: 1;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.gmail-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gmail-account-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.gmail-account-btn:hover {
+  border-color: var(--accent-cyan);
+}
+
+.admin-claim-box {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: #fde68a;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.demo-credentials-box {
+  margin-top: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.issued-creds-box {
+  margin-top: 14px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-size: 0.82rem;
+  color: #d1fae5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==================== APP SHELL & HEADER ==================== */
 .app-shell {
-  max-width: 1340px;
+  max-width: 1360px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-/* Header */
 .topbar {
   display: flex;
   flex-wrap: wrap;
@@ -103,30 +270,24 @@ body {
   gap: 10px;
 }
 
-.user-picker {
+.logged-user-chip {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
   background: var(--surface-elevated);
   padding: 6px 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
 }
 
-.user-picker label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+.user-name-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.user-picker select {
-  background: #0f172a;
-  color: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-weight: 600;
-  font-size: 0.85rem;
+.user-email-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .role-pill {
@@ -137,6 +298,12 @@ body {
   background: rgba(20, 184, 166, 0.18);
   color: #5eead4;
   border: 1px solid rgba(20, 184, 166, 0.4);
+}
+
+.role-pill.admin-pill {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.5);
 }
 
 /* On-The-Road Live Banner */
@@ -159,7 +326,6 @@ body {
   border-radius: 50%;
   background: #10b981;
   margin-right: 8px;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: pulse 1.8s infinite;
 }
 
@@ -208,7 +374,85 @@ body {
   margin-bottom: 14px;
 }
 
-/* Forms & Inputs */
+/* ==================== ADMIN CONSOLE ==================== */
+.admin-console-card {
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.admin-eyebrow {
+  color: #fbbf24;
+}
+
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-tab {
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-tab.active {
+  background: #f59e0b;
+  color: #451a03;
+  border-color: #f59e0b;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.admin-actions-cell {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-editor-drawer {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: var(--radius-md);
+}
+
+/* ==================== FORMS & INPUTS ==================== */
 .create-trip-form {
   display: flex;
   flex-direction: column;
@@ -245,9 +489,12 @@ body {
 
 input[type="text"],
 input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
 select {
   width: 100%;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.32);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
@@ -294,7 +541,6 @@ select:focus {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
 }
 
 .seg-btn.active {
@@ -302,11 +548,7 @@ select:focus {
   color: #ffffff;
 }
 
-.hidden {
-  display: none !important;
-}
-
-/* Pricing & 10% Web Administrator Deduction Column */
+/* Pricing & 10% Web Administrator Deduction */
 .pricing-box {
   background: var(--surface-elevated);
   border: 1px solid var(--card-border);
@@ -404,11 +646,11 @@ select:focus {
 }
 
 .btn-sm {
-  padding: 6px 11px;
-  font-size: 0.78rem;
+  padding: 6px 10px;
+  font-size: 0.76rem;
 }
 
-/* Filter Tabs */
+/* Filter Tabs & Trips Grid */
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -432,7 +674,6 @@ select:focus {
   border-color: #14b8a6;
 }
 
-/* All Member Trips Grid */
 .all-trips-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -575,7 +816,6 @@ select:focus {
   font-size: 0.88rem;
 }
 
-/* Seat Slots Grid */
 .seat-slots-section h3,
 .route-timeline-section h3 {
   font-size: 0.9rem;
@@ -610,7 +850,6 @@ select:focus {
   border-color: rgba(16, 185, 129, 0.45);
 }
 
-/* Route Timeline */
 .route-timeline {
   list-style: none;
   border-left: 2px solid var(--accent-teal);
@@ -661,7 +900,6 @@ select:focus {
   gap: 10px;
 }
 
-/* Proposals & Feed */
 .proposals-list {
   display: flex;
   flex-direction: column;
@@ -739,7 +977,6 @@ select:focus {
   font-size: 0.85rem;
 }
 
-/* Toast */
 .toast-container {
   position: fixed;
   bottom: 18px;
@@ -760,7 +997,6 @@ select:focus {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
-/* Mobile Responsive Breakpoints */
 @media (max-width: 960px) {
   .main-grid {
     grid-template-columns: 1fr;
@@ -775,10 +1011,8 @@ select:focus {
   body {
     padding: 10px;
   }
-  .topbar {
-    padding: 14px;
-  }
-  .trip-summary-strip {
+  .trip-summary-strip,
+  .form-grid-2 {
     grid-template-columns: 1fr;
   }
 }
